@@ -56,7 +56,6 @@ public class MultiplesFinder {
 				index++; //esto es necesario poruqe si encontramos un numero multiplo que esta en una posición que en el largo de nuestro array "multiples" no existe, entonces nos dara error
 			}
 		}
-		
 		return multiples;
 	}
 }
