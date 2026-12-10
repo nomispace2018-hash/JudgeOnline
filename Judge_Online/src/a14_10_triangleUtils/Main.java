@@ -68,7 +68,6 @@ public class Main {
     //Redondeamos el resultado a los decimales indicados
     public static double round(double num, byte dec) {
         double multiplier = Math.pow(10, dec);
-
         return Math.round(num * multiplier) / multiplier;
     }
 }

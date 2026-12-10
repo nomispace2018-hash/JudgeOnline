@@ -1,6 +1,6 @@
 package a14_10_triangleUtils;
 
-public class TriangleUtils {
+public class TriangleUtils { //LA CLASE
 
     //Definimos las constantes
     public static final String SCALENE = "Scalene";
@@ -18,18 +18,15 @@ public class TriangleUtils {
     public static String typeOfTriangle(double a, double b, double c) {
 
         if (!isTriangle(a, b, c)) {
-            return ERROR;
-        }
-
-        if (a == b && b == c) {
+            return ERROR; //El "RETURN" sale del método
+        } else if (a == b && b == c) {
             return EQUILATERAL;
-
         } else if (a == b || a == c || b == c) {
             return ISOSCELES;
-
         } else {
-            return SCALENE;
+        	return SCALENE;
         }
+        
     }
 
     //Calculamos el area del triangulo
@@ -49,7 +46,6 @@ public class TriangleUtils {
 
         //Formula del triangulo isosceles
         if (type.equals(ISOSCELES)) {
-
             double equalSide;
             double differentSide;
 
@@ -66,46 +62,31 @@ public class TriangleUtils {
                 equalSide = b;
                 differentSide = a;
             }
-
-            return (differentSide * Math.sqrt(
-                    equalSide * equalSide -
-                    (differentSide * differentSide) / 4
-            )) / 2;
+            return (differentSide * Math.sqrt(equalSide * equalSide - (differentSide * differentSide) / 4)) / 2;
         }
 
         //Formula para el triangulo escaleno
         double p = perimeter(a, b, c) / 2;
-
         return Math.sqrt(p * (p - a) * (p - b) * (p - c));
     }
 
     //Calculamos el perimetro
     public static double perimeter(double a, double b, double c) {
-
         return a + b + c;
     }
 
     //Calculamos el angulo A
     public static double angleA(double a, double b, double c) {
-
-        return Math.toDegrees(Math.acos(
-                (b * b + c * c - a * a) / (2 * b * c)
-        ));
+        return Math.toDegrees(Math.acos((b * b + c * c - a * a) / (2 * b * c)));
     }
 
     //Calculamos el angulo B
     public static double angleB(double a, double b, double c) {
-
-        return Math.toDegrees(Math.acos(
-                (a * a + c * c - b * b) / (2 * a * c)
-        ));
+        return Math.toDegrees(Math.acos((a * a + c * c - b * b) / (2 * a * c)));
     }
 
     //Calculamos el angulo C
     public static double angleC(double a, double b, double c) {
-
-        return Math.toDegrees(Math.acos(
-                (a * a + b * b - c * c) / (2 * a * b)
-        ));
+        return Math.toDegrees(Math.acos((a * a + b * b - c * c) / (2 * a * b)));
     }
 }

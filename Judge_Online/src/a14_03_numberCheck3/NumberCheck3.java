@@ -72,7 +72,7 @@ public class NumberCheck3 {
         System.out.println("Number: " + number);
     }
 
-    public static String checkEvenOdd(int number) {
+    public static String checkEvenOdd(int number) { //Con el "string" devuelve un valor de tipo STRING, pero el "int number" significa que le hemos de dar valores de tipo INT.
         if (number % 2 == 0) {
         	return "even";
         } else {
