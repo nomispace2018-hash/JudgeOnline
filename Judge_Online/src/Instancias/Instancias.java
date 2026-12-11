@@ -1,7 +1,7 @@
-package ExercicisClasse;
+package Instancias;
 import java.util.Scanner;
 
-public class Jugador {
+public class Instancias {
 	//Futbol americà
 	public static void main(String[] args) {
 		
@@ -23,7 +23,7 @@ public class Jugador {
 		//2. Mencionando una INSTANCIA, es decir, creamos una instancia y luego a esta instancia le asignamos como valor el metodo que queremos usar.
 		
 		//Crear instancia
-		Jugador conferenciaEst = new Jugador(); //esta variable puede ejecutar todos los metodos 
+		Instancias conferenciaEst = new Instancias(); //esta variable puede ejecutar todos los metodos 
 		conferenciaEst.mostrarJugador(nom, dorsal);
 		
 		//Sin instancia
