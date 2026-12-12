@@ -7,40 +7,36 @@ public class FirstAndLastLetter {
        
         Scanner scanner = new Scanner(System.in);
        
-        //Variables
-        String text = "";
-        int palabrasRepetidas = 0;
-        String imprimir = "";
-        boolean aceptado = false;
-
-        //Pedimos palabras
-        System.out.println("Enter word: ");
-        text = scanner.nextLine();
-       
-
-        //Si no introducen nada
-        if (text.equalsIgnoreCase("end")) {
-            System.out.println("No words entered");
-        } else { //Si si introducen algo
-            while (!text.equalsIgnoreCase("end")) {
-               
-                if (text.length() > 2 && Character.isLetter(text.charAt(0)) && Character.toLowerCase(text.charAt(0)) == Character.toLowerCase(text.charAt(text.length() - 1))) {
-                    imprimir = imprimir + text + "\n";
-                    palabrasRepetidas++;
-                    aceptado = true;
-                }
-               
-                //Pedimos otra entrada
-                System.out.println("Enter word: ");
-                text = scanner.nextLine();
-            }
-           
-            if (aceptado) {
-                System.out.println("Total words: " + palabrasRepetidas);
-                System.out.print(imprimir);
-            } else {
-                System.out.println("No words entered");
-            }
-        }
-    }
+        //Pedimos palabra
+		System.out.println("Enter word:");
+		String word = scanner.nextLine();
+		
+		//Variables
+		int paraulesValides = 0;
+		boolean valid = false;
+		String paraulesOk = "";
+				
+		while (!word.equalsIgnoreCase("end")) {
+			if (Character.isLetter(word.charAt(0)) && Character.isLetter(word.charAt(word.length() -1)) && word.length() >= 2) { //Si el primer digito y el ultimo son letras (A-Z)
+				valid = true;
+				
+				if (Character.toLowerCase(word.charAt(0)) == Character.toLowerCase(word.charAt(word.length() - 1))) {
+					paraulesValides++;
+					paraulesOk += word + "\n";
+				}
+			}
+			
+			System.out.println("Enter word:");
+			word = scanner.nextLine();
+			
+		}
+		
+		//Imprimir resultats
+		if (!valid) {
+			System.out.println("No words entered");
+		} else {
+			System.out.println("Total words: " + paraulesValides);
+			System.out.println(paraulesOk);
+		}
+	}
 }
