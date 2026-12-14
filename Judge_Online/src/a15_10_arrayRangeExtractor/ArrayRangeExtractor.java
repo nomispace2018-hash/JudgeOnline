@@ -55,12 +55,10 @@ public class ArrayRangeExtractor {
 		}
 		
 		String[] finalArray = new String[largo];
-		int posicio = 0;
 		
 		//Ahora anlizamos los elementos dentro
-		for (int x = from; x <= to; x++) {
+		for (int x = from, posicio = 0; x <= to; x++, posicio++) { //posicio va al lado, dentro del mismo "for"
 			finalArray[posicio] = array[x];
-			posicio++; //sumamos una posicion pq los elementos del array van desde 0, no desde la posicion x (que es la de "from")
 		}
 		return finalArray;
 	}
